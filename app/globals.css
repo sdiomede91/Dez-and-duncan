@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Palette sampled from the logo: chocolate #391809 on cream #FDF9F0. */
+@theme {
+  --color-choc: #391809;
+  --color-cocoa: #6e4834;
+  --color-cream: #faf4e8;
+  --color-paper: #fffcf6;
+  --color-line: #e4d6bf;
+  --color-leash: #2f5b45;
+  --color-leash-dark: #234535;
+  --color-milk: #f3e7d3; /* light text on chocolate */
+
+  --font-display: var(--font-young-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-choc);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-choc);
+    color: var(--color-cream);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-leash);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@utility gutter {
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+  @media (width >= 48rem) {
+    padding-left: max(2.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Scroll reveal: only hides content once JS has confirmed it can reveal it. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Placeholder tiles in the work gallery */
+.placeholder-tile {
+  background-color: var(--color-paper);
+  border: 1px dashed color-mix(in srgb, var(--color-cocoa) 45%, transparent);
+}
